@@ -24,7 +24,7 @@ import speech_recognition as sr
 
 from deep_translator import GoogleTranslator
 from gtts import gTTS
-from playsound import playsound
+import pygame
 
 
 # -----------------------------
@@ -36,6 +36,8 @@ DURATION = 6
 
 
 recognizer = sr.Recognizer()
+
+pygame.mixer.init(frequency=44100)
 
 
 # -----------------------------
@@ -120,28 +122,38 @@ def translate_text(text):
 # Hindi Speech
 # -----------------------------
 def speak_hindi(text):
+    """
+    Convert Hindi text to speech and play it.
+    """
 
     try:
+        # Generate speech
+        tts = gTTS(text=text, lang="hi")
 
-        tts = gTTS(
-            text=text,
-            lang="hi"
-        )
-
+        # Save to a temporary MP3 file
         temp_mp3 = tempfile.NamedTemporaryFile(
             delete=False,
             suffix=".mp3"
         )
 
+        temp_mp3.close()
+
         tts.save(temp_mp3.name)
 
-        playsound(temp_mp3.name)
+        # Play using pygame
+        pygame.mixer.music.load(temp_mp3.name)
+        pygame.mixer.music.play()
+
+        # Wait until playback finishes
+        while pygame.mixer.music.get_busy():
+            pygame.time.Clock().tick(10)
+
+        pygame.mixer.music.unload()
 
         os.remove(temp_mp3.name)
 
     except Exception as e:
-
-        print("Speech error:", e)
+        print("Speech Error:", e)
 
 
 # -----------------------------
@@ -195,5 +207,9 @@ def main():
             print("Unexpected Error:", e)
 
 
+
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        pygame.mixer.quit()

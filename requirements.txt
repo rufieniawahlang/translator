@@ -1,7 +1,7 @@
 SpeechRecognition
 deep-translator
 gTTS
-playsound==1.2.2
+pygame
 sounddevice
 soundfile
 numpy
