@@ -1,0 +1,19 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Temporary audio files
+*.wav
+*.mp3
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
